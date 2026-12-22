@@ -39,3 +39,6 @@ Thumbs.db
 *.pyc
 .pytest_cache/
 application/appointment-api/dist/
+
+# Other generated files
+**/clinic-cloud-iac-private-archive/*
