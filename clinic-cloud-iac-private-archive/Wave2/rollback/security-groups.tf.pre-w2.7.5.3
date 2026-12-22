@@ -1,0 +1,40 @@
+resource "aws_security_group" "clinic_nonprod" {
+  name        = "Clinic-NonProd-Group"
+  description = "Proceed SMB to the Private Group."
+  vpc_id      = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+}
+
+resource "aws_vpc_security_group_egress_rule" "clinic_to_directory" {
+  security_group_id            = aws_security_group.clinic_nonprod.id
+  referenced_security_group_id = data.aws_security_group.directory_controllers.id
+  ip_protocol                  = "-1"
+}
+
+resource "aws_default_security_group" "clinic_nonprod" {
+  vpc_id = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    Name               = "clinic-nonproduction-sg-default"
+    Environment        = "nonprod"
+    System             = "shared-platform"
+    Owner              = "IT-Administrator"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    BackupPolicy       = "none-approved"
+    ManagedBy          = "aws-service"
+  }
+}
+
+data "aws_security_group" "directory_controllers" {
+  id = "sg-0f43ac70d383b4859"
+}

@@ -1,0 +1,34 @@
+resource "aws_route_table_association" "public_a" {
+  subnet_id      = aws_subnet.public_a.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "public_b" {
+  subnet_id      = aws_subnet.public_b.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "private_a" {
+  subnet_id      = aws_subnet.private_a.id
+  route_table_id = aws_route_table.private_a.id
+}
+
+resource "aws_route_table_association" "private_b" {
+  subnet_id      = aws_subnet.private_b.id
+  route_table_id = aws_route_table.private_b.id
+}
+
+# Brownfield ownership boundary:
+# The AWS-created VPC main route table is intentionally not adopted as an
+# ordinary Terraform-managed route table during Wave 2.
+#
+# It remains the VPC main/fallback route table, contains only the local VPC
+# route, and has no explicit workload subnet associations.
+#
+# Workload routing is managed through:
+#   aws_route_table.public
+#   aws_route_table.private_a
+#   aws_route_table.private_b
+# and their explicit subnet associations.
+#
+# Do not model the implicit main association with aws_route_table_association.

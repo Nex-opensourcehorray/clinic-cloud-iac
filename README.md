@@ -813,3 +813,9 @@ evidence
 This repository is a learning and portfolio environment.
 
 It does not represent production clinical authorization, healthcare compliance certification, or production go-live approval.
+
+## License
+
+Clinic Cloud IaC is available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+Earlier versions distributed under the MIT License remain available under their
+original terms. Third-party material remains subject to its own license terms.

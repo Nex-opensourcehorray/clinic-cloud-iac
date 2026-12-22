@@ -1,0 +1,195 @@
+resource "aws_vpc" "clinic_nonprod" {
+  cidr_block           = "10.0.0.0/16"
+  instance_tenancy     = "default"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-vpc"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_subnet" "public_a" {
+  vpc_id                  = aws_vpc.clinic_nonprod.id
+  cidr_block              = "10.0.0.0/20"
+  availability_zone       = "ap-east-1a"
+  map_public_ip_on_launch = false
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-subnet-public1-ap-east-1a"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_subnet" "public_b" {
+  vpc_id                  = aws_vpc.clinic_nonprod.id
+  cidr_block              = "10.0.16.0/20"
+  availability_zone       = "ap-east-1b"
+  map_public_ip_on_launch = false
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-subnet-public2-ap-east-1b"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_subnet" "private_a" {
+  vpc_id                  = aws_vpc.clinic_nonprod.id
+  cidr_block              = "10.0.128.0/20"
+  availability_zone       = "ap-east-1a"
+  map_public_ip_on_launch = false
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-subnet-private1-ap-east-1a"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_subnet" "private_b" {
+  vpc_id                  = aws_vpc.clinic_nonprod.id
+  cidr_block              = "10.0.144.0/20"
+  availability_zone       = "ap-east-1b"
+  map_public_ip_on_launch = false
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-subnet-private2-ap-east-1b"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_internet_gateway" "clinic_nonprod" {
+  vpc_id = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-igw"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_route_table" "private_a" {
+  vpc_id = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-rtb-private1-ap-east-1a"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-rtb-public"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_route_table" "private_b" {
+  vpc_id = aws_vpc.clinic_nonprod.id
+
+  tags = {
+    BackupPolicy       = "none-approved"
+    CostCenter         = "CC-CLINIC-MIG-2026"
+    DataClassification = "internal"
+    Environment        = "nonprod"
+    ManagedBy          = "manual-exception"
+    Name               = "clinic-nonproduction-rtb-private2-ap-east-1b"
+    Owner              = "IT-Administrator"
+    System             = "shared-platform"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_route" "public_internet" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.clinic_nonprod.id
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
